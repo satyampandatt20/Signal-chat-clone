@@ -370,15 +370,17 @@ npm run lint
 2. Add environment variable `NEXT_PUBLIC_API_URL=https://<your-backend-domain>`.
 3. Deploy (`frontend/vercel.json` is preconfigured for Next.js).
 
-### Backend (Render / Railway)
-1. Deploy `backend/` using `render.yaml` or Railway Python service:
+### Backend (Render Free Plan)
+1. Deploy `backend/` on Render Free using [render.yaml](render.yaml) (no paid disk required for the demo):
    - Build command: `pip install -r requirements.txt`
-   - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-2. **Important — SQLite Persistence:** Render/Railway containers use ephemeral filesystems by default. Attach a **persistent disk/volume** (e.g. `/var/data` in `render.yaml`) and set:
-   - `DATABASE_URL=sqlite:////var/data/signal_clone.db`
-   - `UPLOAD_DIR=/var/data/uploads`
-   - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
-   - `SECRET_KEY=<strong-random-string>`
+   - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1`
+   - Environment variables:
+     - `DATABASE_URL=sqlite:////tmp/signal_clone.db`
+     - `UPLOAD_DIR=/tmp/uploads`
+     - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
+     - `SECRET_KEY=<generated-random-string>`
+     - `MOCK_OTP=123456`
+2. **SQLite Ephemeral Storage Limitation on Render Free Tier:** Render's free plan uses an ephemeral filesystem (`/tmp`). On every redeploy or after ~15 minutes of inactivity (when the free instance spins down), SQLite in `/tmp/signal_clone.db` and files in `/tmp/uploads` reset, and the backend automatically re-initializes the schema and re-seeds the demo accounts on startup. For permanent production persistence, attach a Render persistent disk (`/var/data`) or migrate to a hosted database later.
 
 ---
 
