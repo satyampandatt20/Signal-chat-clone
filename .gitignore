@@ -1,16 +1,34 @@
+
+# Node.js
 node_modules/
+frontend/node_modules/
+
+# Next.js
 .next/
+frontend/.next/
+
+# Python
 .venv/
 venv/
 __pycache__/
 *.pyc
+
+# SQLite database and temporary files
 *.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Environment variables
 .env
-.env.local
-.DS_Store
-frontend/.next/
-frontend/node_modules/
-backend/signal_clone.db
+.env.*
+!.env.example
+
+# Uploads
 backend/uploads/
 uploads/
+
+# Other
 .claude/
+.DS_Store
