@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.env.local
+.DS_Store
+frontend/.next/
+frontend/node_modules/
+backend/signal_clone.db
+backend/uploads/
+uploads/
+.claude/
